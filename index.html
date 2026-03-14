@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Temperature Converter</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2,#ff758c);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+.container{
+background:rgba(0,0,0,0.75);
+padding:40px;
+border-radius:20px;
+width:360px;
+text-align:center;
+color:white;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+h1{
+margin-bottom:25px;
+color:#00f7ff;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+select{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+font-size:18px;
+background:linear-gradient(45deg,#00f7ff,#00ff88);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result{
+margin-top:25px;
+font-size:20px;
+color:#ffd369;
+font-weight:bold;
+}
+
+.error{
+color:#ff4d4d;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌡 Temperature Converter</h1>
+
+<input type="text" id="tempInput" placeholder="Enter Temperature">
+
+<select id="unit">
+<option value="C">Celsius (°C)</option>
+<option value="F">Fahrenheit (°F)</option>
+<option value="K">Kelvin (K)</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<div class="result" id="result"></div>
+<div class="error" id="error"></div>
+
+</div>
+
+<script>
+
+function convertTemp(){
+
+let temp=document.getElementById("tempInput").value;
+let unit=document.getElementById("unit").value;
+let result=document.getElementById("result");
+let error=document.getElementById("error");
+
+result.innerHTML="";
+error.innerHTML="";
+
+if(temp==="" || isNaN(temp)){
+error.innerHTML="⚠ Please enter a valid number";
+return;
+}
+
+temp=parseFloat(temp);
+
+if(unit==="C"){
+
+let f=(temp*9/5)+32;
+let k=temp+273.15;
+
+result.innerHTML=
+temp+" °C = "+f.toFixed(2)+" °F <br>"+k.toFixed(2)+" K";
+
+}
+
+else if(unit==="F"){
+
+let c=(temp-32)*5/9;
+let k=c+273.15;
+
+result.innerHTML=
+temp+" °F = "+c.toFixed(2)+" °C <br>"+k.toFixed(2)+" K";
+
+}
+
+else{
+
+let c=temp-273.15;
+let f=(c*9/5)+32;
+
+result.innerHTML=
+temp+" K = "+c.toFixed(2)+" °C <br>"+f.toFixed(2)+" °F";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
